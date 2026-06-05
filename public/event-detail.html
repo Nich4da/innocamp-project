@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Detail</title>
+  <link rel="stylesheet" href="css/event.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-links">
+      <button onclick="location.href='event.html'">Event</button>
+      <button onclick="location.href='post.html'">Post</button>
+    </div>
+    <div class="profile-section">
+      <button onclick="location.href='profile.html'" class="profile-btn">Profile</button>
+      <img src="https://via.placeholder.com/40" alt="User Profile Picture">
+    </div>
+  </div>
+
+  <!-- Event Details -->
+  <div class="main">
+    <h2>Loykatong Camp</h2>
+    <img src="https://via.placeholder.com/500x300" alt="Event Image" class="event-image">
+    <div class="event-description">
+      <h3>Event Description</h3>
+      <p>This is the detailed description of the Loykatong Camp, where all the event details will be listed.</p>
+      <p>Date: 10th December 2024</p>
+      <p>Location: KMUTT</p>
+      <p>Department: Media Technology</p>
+    </div>
+    <button class="join-btn" onclick="joinEvent()">Join</button>
+    <div id="join-message" style="display:none;">
+      <p>You joined the event!</p>
+    </div>    
+  </div>
+
+  <script>
+    
+
+    function getQueryParams() {
+        const params = new URLSearchParams(window.location.search);
+        return {
+            topic: params.get('topic'),
+            details: params.get('details'),
+            university: params.get('university'),
+            faculty: params.get('faculty'),
+            filePath: params.get('filePath')
+        };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const { topic, details, university, faculty, filePath } = getQueryParams();
+
+        // แสดงข้อมูลในหน้า event-detail.html
+        document.querySelector('h2').textContent = topic || 'No Title';
+        document.querySelector('.event-description').innerHTML = 
+            `<h3>Event Description</h3>
+             <p>${details || 'No Details'}</p>
+             <p>University: ${university || 'Unknown'}</p>
+             <p>Faculty: ${faculty || 'Unknown'}</p>`;
+
+        if (filePath) {
+            document.querySelector('.event-image').src = filePath;
+        }
+    });
+  </script>
+
+<script src="/js/event-detail.js"></script>
+<script src="/js/server.js"></script>
+
+
+</body>
+</html>

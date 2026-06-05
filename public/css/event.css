@@ -1,0 +1,171 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fff;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #fdf7e4;
+  border-bottom: 2px solid #f4d1a1;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links button {
+  background-color: #ffeec7;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.nav-links button:hover {
+  background-color: #ffdda1;
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-section img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-btn {
+  background-color: transparent;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+  color: #8b0000;
+}
+
+/* Main Content */
+.main {
+  background-color: #8b0000;
+  padding: 20px;
+  color: #fff;
+}
+
+.main h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.event-card {
+  background-color: #fff;
+  color: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.event-card img {
+  width: 150px;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-details {
+  padding: 15px;
+  flex: 1;
+}
+
+.event-details h3 {
+  margin: 0 0 5px 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.event-details p {
+  margin: 5px 0;
+  color: #555;
+}
+
+.view-more {
+  background-color: #ffe5b4;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  align-self: center;
+  margin-right: 10px;
+}
+
+.view-more:hover {
+  background-color: #ffcc80;
+}
+
+.event-description {
+  margin-top: 20px;
+}
+
+.event-description h3 {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.event-description p {
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+.join-btn {
+  background-color: #ffe5b4;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.join-btn:hover {
+  background-color: #ffcc80;
+}
+
+#join-message {
+  margin-top: 20px;
+  color: green;
+  font-weight: bold;
+}
+
+.event-image {
+  width: 100%;  /* หรือกำหนดขนาดที่ต้องการ */
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover; /* เพื่อให้รูปภาพไม่เสียรูปทรง */
+}
+
+#navbar-profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%; /* ให้เป็นวงกลม */
+  object-fit: cover; /* ปรับให้ครอบคลุมพื้นที่ */
+}
+
+.profile-pic img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px; /* หรือปรับเป็นวงกลมถ้าต้องการ */
+}
+

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Page</title>
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-links">
+      <button class="active" onclick="navigateTo('event')">Event</button>
+      <button onclick="navigateTo('post')">Post</button>
+    </div>
+  <div class="profile-section">
+      <button onclick="navigateTo('profile')" class="profile-btn">Profile</button>
+      <img id="navbar-profile-pic" src="default-profile.png">
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="profile-pic">
+        <img id="profile-pic" src="default-profile.png" alt="Profile Picture" onclick="triggerFileInput()">
+        <input type="file" id="upload-pic" accept="image/*" style="display: none;" onchange="updateProfilePic(event)">
+      </div>
+      
+      
+      <h2 id="profile-name" onclick="enableNameEditing()">Your Name</h2>
+      <input type="text" id="name-input" placeholder="Enter new name" onkeydown="updateName(event)">
+      <div class="nav-buttons">
+        <button onclick="scrollToSection('posted-section')">Posted</button>
+        <button onclick="scrollToSection('joined-section')">Joined</button>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+      <div id="posted-section" class="section">
+        <h3>Posted</h3>
+        <div id="posted-list">
+          <!-- Posts will appear here -->
+        </div>
+      </div>
+    </div>
+    
+   <div id="joined-events-section">
+  <h3>Joined Events</h3>
+  <div id="joined-events-container"></div>
+</div>
+
+  </div>
+</div>
+
+
+   <script src="/js/script.js"></script>
+   <script src="/js/server.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Upload</title>
+  <link rel="stylesheet" href="/css/post.css">
+
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-links">
+      <button class="active" onclick="navigateTo('event')">Event</button>
+      <button onclick="navigateTo('post')">Post</button>
+    </div>
+    <div class="profile-section">
+      <button onclick="navigateTo('profile')" class="profile-btn">Profile</button>
+      <img id="navbar-profile-pic" src="default-profile.png">
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="main-content">
+      <input type="text" id="topic" placeholder="Camp Topic" class="input-box" required>
+      <input type="text" id="university" placeholder="ชื่อมหาวิทยาลัย" class="input-box" required>
+      <input type="text" id="faculty" placeholder="Faculty" class="input-box" required>
+
+      <div class="upload-area">
+        <label for="fileInput" class="upload-label">Upload Pic</label>
+        <input type="file" id="fileInput" accept="image/*" class="file-input" required>
+        <img id="previewImage" alt="Preview" class="preview-image" style="display:none;">
+    </div>    
+      <textarea id="details" class="input-box" placeholder="รายละเอียดเพิ่มเติม" required></textarea>
+      <button id="postButton" class="post-button">Post</button>
+    </div>
+  </div>
+
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+  const eventContainer = document.querySelector('.main');
+  
+  // ลบ Event ที่แสดงไว้ก่อนหน้า
+  const existingCards = eventContainer.querySelectorAll('.event-card');
+  existingCards.forEach(card => card.remove());
+  
+  // ดึงข้อมูลใหม่จากเซิร์ฟเวอร์
+  fetch('/get-events')
+    .then(response => response.json())
+    .then(events => {
+      events.forEach(event => {
+        const eventCard = document.createElement('div');
+        eventCard.classList.add('event-card');
+        eventCard.innerHTML = `
+          <img src="${event.filePath}" alt="Event Image">
+          <div class="event-details">
+            <h3>${event.topic}</h3>
+            <p>${event.university}</p>
+            <p>${event.faculty}</p>
+          </div>
+          <button class="view-more" onclick="location.href='/event-detail?topic=${encodeURIComponent(event.topic)}&details=${encodeURIComponent(event.details)}&university=${encodeURIComponent(event.university)}&faculty=${encodeURIComponent(event.faculty)}&filePath=${encodeURIComponent(event.filePath)}'">View More</button>
+        `;
+        eventContainer.appendChild(eventCard);
+      });
+    })
+    .catch(err => console.log('Error fetching events:', err));
+});
+
+
+</script>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/server.js"></script>
+  <script src="js/profile.js"></script>
+
+
+</body>
+</html>

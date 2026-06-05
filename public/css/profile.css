@@ -1,0 +1,167 @@
+/* Global Styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #4b0909;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #fdf7e4;
+  border-bottom: 2px solid #f4d1a1;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links button {
+  background-color: #ffeec7;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.nav-links button:hover {
+  background-color: #ffdda1;
+}
+
+/* กรอบรูปโปรไฟล์ */
+.profile-pic {
+  width: 150px; /* ขนาดความกว้างของกรอบ */
+  height: 150px; /* ขนาดความสูงของกรอบ */
+  position: relative;
+  border: 3px solid #4CAF50; /* กรอบสีเขียวเข้ม */
+  border-radius: 12px; /* ให้กรอบเป็นสี่เหลี่ยมมุมมน */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* ซ่อนส่วนเกินของรูปที่เกินกรอบ */
+  background-color: #f0f0f0; /* พื้นหลังกรอบเป็นสีเทาอ่อน */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้กรอบดูเด่นขึ้น */
+}
+
+/* สไตล์รูปโปรไฟล์ */
+#profile-pic {
+  cursor: pointer;
+  width: 100%; /* ให้รูปมีความกว้างเท่ากับกรอบ */
+  height: 100%; /* ให้รูปมีความสูงเท่ากับกรอบ */
+  object-fit: cover; /* ให้รูปภาพครอบคลุมกรอบ */
+  border-radius: 12px; /* ให้รูปภาพมีมุมมนตามกรอบ */
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-section img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-btn {
+  background-color: transparent;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+  color: #8b0000;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: #fdf7e4;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar .profile-pic img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.sidebar h2 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #8b0000;
+  margin: 0;
+  text-align: center;
+}
+
+.sidebar #name-input {
+  display: none;
+  width: 80%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.sidebar .nav-buttons {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}
+
+.sidebar .nav-buttons button {
+  padding: 10px;
+  font-size: 16px;
+  background-color: #dc4f36;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.sidebar .nav-buttons button:hover {
+  background-color: #640d0d;
+}
+
+/* Content Section */
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+  background-color: #fff8dc;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.section {
+  margin-bottom: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+h3 {
+  text-align: center;
+  color: #8b0000;
+}

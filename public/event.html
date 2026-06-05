@@ -1,0 +1,69 @@
+<!-- event.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Page</title>
+  <link rel="stylesheet" href="/css/event.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-links">
+      <button class="active" onclick="navigateTo('event')">Event</button>
+      <button onclick="navigateTo('post')">Post</button>
+    </div>
+    <div class="profile-section">
+      <button onclick="navigateTo('profile')" class="profile-btn">Profile</button>
+      <img id="navbar-profile-pic" src="default-profile.png">
+
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+  
+  <script>
+    function navigateTo(page) {
+  window.location.href = `/${page}`; // เชื่อมกับ route เช่น /post, /event
+}
+  </script>
+  <script>
+document.addEventListener('DOMContentLoaded', function () {
+  const eventContainer = document.querySelector('.main');
+  
+  // ล้างข้อมูลเก่าก่อนแสดงข้อมูลใหม่
+  eventContainer.innerHTML = '';
+  
+  // ดึงข้อมูลจาก server
+  fetch('/get-events')  // ส่ง request ไปยัง server เพื่อดึงข้อมูล event ทั้งหมด
+    .then(response => response.json())
+    .then(events => {
+      events.forEach(event => {
+        const eventCard = document.createElement('div');
+        eventCard.classList.add('event-card');
+        eventCard.innerHTML = `
+          <img src="${event.filePath}" alt="Event Image">
+          <div class="event-details">
+            <h3>${event.topic}</h3>
+            <p>${event.university}</p>
+            <p>${event.faculty}</p>
+          </div>
+          <button class="view-more" onclick="location.href='/event-detail?topic=${encodeURIComponent(event.topic)}&details=${encodeURIComponent(event.details)}&university=${encodeURIComponent(event.university)}&faculty=${encodeURIComponent(event.faculty)}&filePath=${encodeURIComponent(event.filePath)}'">View More</button>
+        `;
+        eventContainer.appendChild(eventCard);
+      });
+    })
+    .catch(err => console.log('Error fetching events:', err));
+});
+
+
+</script>
+  <script src="/js/main.js"></script>
+  <script src="/js/server.js"></script>
+  <script src="js/profile.js"></script>
+  <!-- <script src="/js/script.js"></script> -->
+</body>
+
+</html>

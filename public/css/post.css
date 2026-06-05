@@ -1,0 +1,182 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fff;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #fdf7e4;
+  border-bottom: 2px solid #f4d1a1;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links button {
+  background-color: #ffeec7;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.nav-links button:hover {
+  background-color: #ffdda1;
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-section img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-btn {
+  background-color: transparent;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+  color: #8b0000;
+}
+
+ /* Main Content */
+.main-content {
+  background-color: #800000;
+  color: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Input Box */
+.input-box {
+  display: block;
+  width: 100%;
+  margin: 15px 0;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  background-color: #fbeec1;
+  color: #800000;
+  transition: border 0.3s ease;
+}
+
+.input-box:focus {
+  border-color: #fbeec1;
+  outline: none;
+}
+
+/* Upload Area */
+.upload-area {
+  border: 2px dashed #fff;
+  padding: 40px;
+  border-radius: 12px;
+  margin-top: 20px;
+  background-color: rgba(255, 255, 255, 0.2);
+  transition: background-color 0.3s ease;
+}
+
+.upload-area:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Upload Label */
+.upload-label {
+  font-size: 18px;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.upload-label:hover {
+  color: #fbeec1;
+}
+
+/* File Input */
+.file-input {
+  display: none;
+}
+
+.preview-image {
+  max-width: 100%;
+  margin-top: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.preview-image:hover {
+  transform: scale(1.05);
+}
+
+/* Post Button */
+.post-button {
+  background-color: #fbeec1;
+  color: #800000;
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  width: 100%;
+  margin-top: 20px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.post-button:hover {
+  background-color: #e0d8a1;
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-content {
+      padding: 20px;
+  }
+
+  .input-box {
+      padding: 12px;
+  }
+
+  .upload-area {
+      padding: 25px;
+  }
+
+  .post-button {
+      padding: 12px 20px;
+  }
+}
+
+#navbar-profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%; /* ให้เป็นวงกลม */
+  object-fit: cover; /* ปรับให้ครอบคลุมพื้นที่ */
+}
+
+.profile-pic img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px; /* หรือปรับเป็นวงกลมถ้าต้องการ */
+}

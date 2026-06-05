@@ -1,0 +1,214 @@
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    background: radial-gradient(ellipse at center, rgba(255, 254, 234, 1) 0%, rgba(255, 254, 234, 1) 35%, #ebb7c6 100%);
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  #snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw; /* ครอบคลุมความกว้างทั้งหมด */
+    height: 100vh; /* ครอบคลุมความสูงทั้งหมด */
+    pointer-events: none; /* ไม่ให้บังการคลิก */
+    z-index: 1000; /* ให้อยู่ด้านบนสุด */
+    overflow: hidden; /* ป้องกันหิมะล้น */
+  }
+  
+  
+  .snowflake {
+    position: absolute;
+    top: -10px; /* เริ่มต้นตกจากนอกจอ */
+    color: #fff; /* สีขาว */
+    font-size: 1em;
+    opacity: 0.8;
+    animation: fall linear infinite;
+  }
+  
+  @keyframes fall {
+    0% {
+      transform: translateY(-10%); /* เริ่มต้นนอกจอ */
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(120vh); /* ตกพ้นหน้าจอ */
+      opacity: 0; /* จางหายเมื่อพ้นหน้าจอ */
+    }
+  }
+  
+  
+  
+  /* Login Section Style */
+  .container {
+    background: #fff;
+    border-radius: 90px;
+    box-shadow: 30px 14px 28px rgba(0, 0, 5, .2), 0 10px 10px rgba(0, 0, 0, .2);
+    position: relative;
+    overflow: hidden;
+    opacity: 85%;
+    width: 768px;
+    max-width: 100%;
+    min-height: 480px;
+    transition: 333ms;
+  }
+  
+  .form-container form {
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 0 50px;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .social-container {
+    margin: 20px 0;
+    display: block;
+  }
+  
+  
+  .form-container input {
+    background: #fff8dc;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 15px;
+    margin: 8px 0;
+    width: 100%;
+  }
+  
+  .form-container input:hover {
+    transform: scale(101%);
+  }
+  
+  button {
+    border-radius: 50px;
+    box-shadow: 0 1px 1px ;
+    border: 1px solid #b60f0f;
+    background: #b60f0f;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 12px 45px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: transform 80ms ease-in;
+  }
+  
+  button:active {
+    transform: scale(.95);
+  }
+  
+  button:focus {
+    outline: none;
+  }
+  
+  button.ghost {
+    background: transparent;
+    border-color: #fff;
+  }
+  
+  .form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: all .6s ease-in-out;
+  }
+  
+  .sign-in-container {
+    left: 0;
+    width: 50%;
+    z-index: 2;
+  }
+  
+  .sign-up-container {
+    left: 0;
+    width: 50%;
+    z-index: 1;
+    opacity: 0;
+  }
+  
+  .overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform .6s ease-in-out;
+    z-index: 100;
+  }
+  
+  .overlay {
+    background: #ff416c;
+    background: linear-gradient(to right, #b60f0f, #b60f0f) no-repeat 0 0 / cover;
+    color: #fff;
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateY(0);
+    transition: transform .6s ease-in-out;
+  }
+  
+  .overlay-panel {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 40px;
+    height: 100%;
+    width: 50%;
+    text-align: center;
+    transform: translateY(0);
+    transition: transform .6s ease-in-out;
+  }
+  
+  .overlay-right {
+    right: 0;
+    transform: translateY(0);
+  }
+  
+  .overlay-left {
+    transform: translateY(-20%);
+  }
+  
+  .container.right-panel-active .sign-in-container {
+    transform: translateY(100%);
+  }
+  
+  .container.right-panel-active .overlay-container {
+    transform: translateX(-100%);
+  }
+  
+  .container.right-panel-active .sign-up-container {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+  }
+  
+  .container.right-panel-active .overlay {
+    transform: translateX(50%);
+  }
+  
+  .container.right-panel-active .overlay-left {
+    transform: translateY(0);
+  }
+  
+  .container.right-panel-active .overlay-right {
+    transform: translateY(20%);
+  }
