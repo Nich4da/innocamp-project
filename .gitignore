@@ -1,0 +1,10 @@
+# dependencies (install with: npm install)
+node_modules/
+
+# files people upload while the app runs
+uploads/*
+!uploads/.gitkeep
+
+# local settings
+.env
+.DS_Store

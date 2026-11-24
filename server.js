@@ -10,11 +10,12 @@ const session = require('express-session');
 const cors = require('cors');
 
 // MySQL Configuration
+// Database settings come from environment variables (see .env.example); the defaults match local development
 const con = mysql.createConnection({
-    host: "localhost",
-    user: "Nichada",
-    password: "",
-    database: "final"
+    host: process.env.DB_HOST || "localhost",
+    user: process.env.DB_USER || "Nichada",
+    password: process.env.DB_PASSWORD || "",
+    database: process.env.DB_NAME || "final"
 });
 
 con.connect(err => {
@@ -24,7 +25,7 @@ con.connect(err => {
 
 // Set up session middleware
 app.use(session({
-    secret: 'your-secret-key', // Change this to a secret string for security
+    secret: process.env.SESSION_SECRET || 'dev-only-secret', // set SESSION_SECRET to a long random string in production
     resave: false,
     saveUninitialized: true,
     cookie: { secure: false } // Set to true if using HTTPS in production
